@@ -15,5 +15,3 @@
 | 2.9 Конфликт | в клоне: правка строки README.md, `git commit -am`, `git push`<br>в оригинале: правка той же строки, `git commit -am`, `git pull` | `git pull` сообщает `CONFLICT (content): Merge conflict in README.md` |
 | 2.10 Разрешение | правка README.md (удаление маркеров `<<<<<<<`, `=======`, `>>>>>>>`)<br>`git add README.md`<br>`git commit`, `git push` | коммит слияния с объединёнными изменениями |
 
-Граф истории после выполнения: `git log --oneline --graph --all`
-Ветки и история на GitHub: https://github.com/weyyuluv/rpp-labs/branches, https://github.com/weyyuluv/rpp-labs/network
