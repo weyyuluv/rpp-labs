@@ -1,0 +1,22 @@
+{% extends "visits/base.html" %}
+{% block title %}Мои посещения{% endblock %}
+{% block content %}
+<h2>Мои посещения</h2>
+<p>{{ client.full_name }}, {{ client.phone }}</p>
+<p><a class="btn" href="{% url 'visits:my_visit_create' %}">+ Записаться на приём</a></p>
+<table>
+  <tr><th>№</th><th>Дата и время</th><th>Тип обращения</th><th>Отделение</th><th>Сотрудник</th><th></th></tr>
+  {% for v in object_list %}
+  <tr>
+    <td><a href="{% url 'visits:visit_detail' v.pk %}">{{ v.pk }}</a></td>
+    <td>{{ v.visit_datetime|date:"d.m.Y H:i" }}</td>
+    <td>{{ v.service_type }}</td>
+    <td>{{ v.branch }}</td>
+    <td>{{ v.employee.full_name|default:"будет назначен" }}</td>
+    <td>{% if v.visit_datetime > now %}<a href="{% url 'visits:my_visit_cancel' v.pk %}">Отменить</a>{% else %}состоялось{% endif %}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6">У вас пока нет посещений</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "visits/base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h2>Вход</h2>
+<form method="post" class="card">
+  {% csrf_token %}
+  {% if form.errors %}<p class="errorlist">Неверное имя пользователя или пароль.</p>{% endif %}
+  <p><label for="id_username">Имя пользователя</label>{{ form.username }}</p>
+  <p><label for="id_password">Пароль</label>{{ form.password }}</p>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn" type="submit">Войти</button>
+  <a class="btn grey" href="{% url 'visits:signup' %}">Регистрация</a>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "visits/base.html" %}
+{% block content %}
+<h2>История посещений банка</h2>
+<p>Лабораторная работа №7 (Django), вариант 7.</p>
+<table style="max-width:420px">
+  <tr><th>Таблица</th><th>Записей</th></tr>
+  {% for name, count in stats %}<tr><td>{{ name }}</td><td>{{ count }}</td></tr>{% endfor %}
+</table>
+<h3>Популярные типы обращений</h3>
+<ol>{% for t in popular %}<li>{{ t.name }} — {{ t.total }}</li>{% endfor %}</ol>
+<p><a class="btn" href="{% url 'visits:visit_create' %}">+ Новое посещение</a></p>
+{% endblock %}

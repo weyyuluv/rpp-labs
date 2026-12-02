@@ -1,0 +1,35 @@
+{% extends "visits/base.html" %}
+{% block title %}{{ entity.title }}{% endblock %}
+{% block content %}
+<h2>{{ entity.title }}</h2>
+<form class="filters" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Поиск">
+  <button class="btn" type="submit">Найти</button>
+  <a class="btn grey" href="{% url 'visits:entity_list' entity_slug %}">Сбросить</a>
+  {% if can_add %}<a class="btn" href="{% url 'visits:entity_create' entity_slug %}">+ Добавить</a>{% endif %}
+</form>
+<table>
+  <tr><th>№</th>{% for h in headers %}<th>{{ h }}</th>{% endfor %}{% if can_change or can_delete %}<th>Действия</th>{% endif %}</tr>
+  {% for obj, values in rows %}
+  <tr>
+    <td>{% if entity_slug == "visits" %}<a href="{% url 'visits:visit_detail' obj.pk %}">{{ obj.pk }}</a>{% else %}{{ obj.pk }}{% endif %}</td>
+    {% for value in values %}<td>{{ value }}</td>{% endfor %}
+    {% if can_change or can_delete %}
+    <td>
+      {% if can_change %}<a href="{% url 'visits:entity_update' entity_slug obj.pk %}">Изменить</a>{% endif %}
+      {% if can_delete %} | <a href="{% url 'visits:entity_delete' entity_slug obj.pk %}">Удалить</a>{% endif %}
+    </td>
+    {% endif %}
+  </tr>
+  {% empty %}
+  <tr><td colspan="{{ headers|length|add:2 }}">Записей не найдено</td></tr>
+  {% endfor %}
+</table>
+{% if is_paginated %}
+<div class="pagination">
+  {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&q={{ q|urlencode }}">&laquo; назад</a>{% endif %}
+  Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+  {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&q={{ q|urlencode }}">вперёд &raquo;</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

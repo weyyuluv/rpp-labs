@@ -1,0 +1,29 @@
+{% extends "visits/base.html" %}
+{% block content %}
+<h2>История посещений банка</h2>
+<p>Лабораторная работа №8 (Django, роли), вариант 7.</p>
+{% if not user.is_authenticated %}
+  <div class="card">
+    <p>Войдите, чтобы работать с данными, или зарегистрируйтесь как клиент банка,
+       чтобы записываться на приём и видеть историю своих посещений.</p>
+    <a class="btn" href="{% url 'login' %}">Войти</a>
+    <a class="btn grey" href="{% url 'visits:signup' %}">Регистрация</a>
+  </div>
+{% else %}
+  <p>Ваша роль: <b>{{ user_role }}</b></p>
+  {% if user.client_profile %}
+    <p><a class="btn" href="{% url 'visits:my_visit_create' %}">Записаться на приём</a>
+       <a class="btn grey" href="{% url 'visits:my_visits' %}">Мои посещения</a></p>
+  {% endif %}
+  {% if sections %}
+  <h3>Доступные разделы</h3>
+  <ul>{% for slug, title, count in sections %}
+    <li><a href="{% url 'visits:entity_list' slug %}">{{ title }}</a> ({{ count }})</li>
+  {% endfor %}</ul>
+  {% endif %}
+{% endif %}
+<h3>Наши отделения</h3>
+<ul>{% for b in branches %}<li>{{ b.name }} — {{ b.address }}{% if b.phone %}, {{ b.phone }}{% endif %}</li>{% endfor %}</ul>
+<h3>Популярные типы обращений</h3>
+<ol>{% for t in popular %}<li>{{ t.name }} — {{ t.total }}</li>{% endfor %}</ol>
+{% endblock %}

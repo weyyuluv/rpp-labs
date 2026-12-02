@@ -1,0 +1,11 @@
+{% extends "visits/base.html" %}
+{% block title %}Удаление{% endblock %}
+{% block content %}
+<h2>Подтверждение удаления</h2>
+<form method="post" class="card">
+  {% csrf_token %}
+  <p>Удалить запись «{{ object }}»? Действие нельзя отменить.</p>
+  <button class="btn danger" type="submit">Удалить</button>
+  <a class="btn grey" href="{% if cancel_url %}{{ cancel_url }}{% else %}{% url 'visits:entity_list' entity_slug %}{% endif %}">Отмена</a>
+</form>
+{% endblock %}

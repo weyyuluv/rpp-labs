@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Посещения банка{% endblock %}</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+    header{background:#1f4e79;padding:12px 24px;display:flex;gap:18px;align-items:center}
+    header a{color:#fff;text-decoration:none;font-weight:bold}
+    header .right{margin-left:auto;color:#cfe0f0;font-size:14px}
+    header .right a{font-weight:normal;margin-left:10px}
+    main{padding:20px 24px;max-width:1150px}
+    table{border-collapse:collapse;width:100%;background:#fff}
+    th,td{border:1px solid #d0d7de;padding:6px 10px;text-align:left;vertical-align:top}
+    th{background:#e8eef4}
+    .btn{background:#1f4e79;color:#fff;border:0;padding:6px 14px;border-radius:3px;
+         text-decoration:none;display:inline-block;cursor:pointer;font-size:14px}
+    .btn.grey{background:#6b7785}.btn.danger{background:#b42318}
+    .messages{list-style:none;padding:0}.messages li{background:#dff3e3;padding:8px 12px;margin-bottom:6px}
+    .messages li.error{background:#fde2e1}
+    form p{margin:8px 0} form label{display:inline-block;min-width:190px;vertical-align:top}
+    input,select,textarea{padding:4px;min-width:300px}
+    .errorlist{color:#b42318;margin:2px 0;padding-left:18px}
+    .filters{margin-bottom:12px} .filters input,.filters select{min-width:200px}
+    .pagination{margin-top:12px}
+    .card{background:#fff;padding:14px 18px;border:1px solid #d0d7de;max-width:700px}
+  </style>
+</head>
+<body>
+<header>
+  <a href="{% url 'visits:home' %}">Главная</a>
+  <a href="{% url 'visits:visit_list' %}">Посещения</a>
+  <a href="{% url 'admin:index' %}">Администрирование</a>
+  {% block nav_extra %}{% endblock %}
+</header>
+<main>
+  {% if messages %}
+  <ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

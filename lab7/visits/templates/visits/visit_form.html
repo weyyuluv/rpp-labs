@@ -1,0 +1,12 @@
+{% extends "visits/base.html" %}
+{% block title %}{% if object %}Изменение посещения{% else %}Новое посещение{% endif %}{% endblock %}
+{% block content %}
+<h2>{% if object %}Изменение посещения №{{ object.pk }}{% else %}Новое посещение{% endif %}</h2>
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Сохранить</button>
+  <a class="btn grey" href="{% url 'visits:visit_list' %}">Отмена</a>
+</form>
+{% endblock %}

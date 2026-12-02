@@ -1,0 +1,19 @@
+{% extends "visits/base.html" %}
+{% block title %}Посещение №{{ object.pk }}{% endblock %}
+{% block content %}
+<h2>Посещение №{{ object.pk }}</h2>
+<div class="card">
+  <p><b>Клиент:</b> {{ object.client.full_name }} ({{ object.client.phone }})</p>
+  <p><b>Паспорт:</b> {{ object.client.passport|default:"не указан" }}</p>
+  <p><b>Дата и время:</b> {{ object.visit_datetime|date:"d.m.Y H:i" }}</p>
+  <p><b>Тип обращения:</b> {{ object.service_type }}</p>
+  <p><b>Отделение:</b> {{ object.branch }} — {{ object.branch.address }}</p>
+  <p><b>Сотрудник:</b> {{ object.employee|default:"—" }}</p>
+  <p><b>Комментарий:</b> {{ object.comment|default:"—"|linebreaksbr }}</p>
+</div>
+<p>
+  <a class="btn" href="{% url 'visits:visit_update' object.pk %}">Изменить</a>
+  <a class="btn danger" href="{% url 'visits:visit_delete' object.pk %}">Удалить</a>
+  <a class="btn grey" href="{% url 'visits:visit_list' %}">К списку</a>
+</p>
+{% endblock %}

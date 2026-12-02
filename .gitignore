@@ -5,5 +5,11 @@ notes.txt
 __pycache__/
 *.pyc
 
-# Локальная БД
+# Локальные БД и сгенерированные файлы
 *.sqlite3
+staticfiles/
+lab2/result.txt
+lab2/result.csv
+
+# Секреты
+.env

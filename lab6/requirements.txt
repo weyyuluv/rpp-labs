@@ -1,0 +1,2 @@
+CherryPy>=18
+peewee>=3.17

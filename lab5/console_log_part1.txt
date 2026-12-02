@@ -1,0 +1,184 @@
+
+### 2.1. Создание локального репозитория
+
+rpp-labs$ git init
+Initialized empty Git repository in /home/claude/lab5/rpp-labs/.git/
+
+rpp-labs$ git config user.name "weyyuluv"
+
+rpp-labs$ git config user.email "110631084+weyyuluv@users.noreply.github.com"
+
+### 2.2. Добавление нескольких файлов
+
+rpp-labs$ ls -R
+.:
+README.md
+lab4
+notes.txt
+
+./lab4:
+data.csv
+main.py
+models.py
+
+rpp-labs$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	README.md
+	lab4/
+	notes.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+rpp-labs$ git add README.md lab4/models.py lab4/main.py lab4/data.csv
+
+rpp-labs$ git status --short
+A  README.md
+A  lab4/data.csv
+A  lab4/main.py
+A  lab4/models.py
+?? notes.txt
+
+### 2.3. Игнорирование файла
+
+rpp-labs$ cat .gitignore
+# Личные заметки
+notes.txt
+
+# Служебные файлы Python
+__pycache__/
+*.pyc
+
+# Локальная БД
+*.sqlite3
+
+rpp-labs$ git add .gitignore
+
+rpp-labs$ git status --ignored --short
+A  .gitignore
+A  README.md
+A  lab4/data.csv
+A  lab4/main.py
+A  lab4/models.py
+!! notes.txt
+
+### 2.4. Фиксация изменений
+
+rpp-labs$ git commit -m "ЛР4: классы предметной области «История посещений банка»"
+[main (root-commit) c1f2764] ЛР4: классы предметной области «История посещений банка»
+ 5 files changed, 456 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 lab4/data.csv
+ create mode 100644 lab4/main.py
+ create mode 100644 lab4/models.py
+
+rpp-labs$ git branch -M main
+
+rpp-labs$ git log --oneline
+c1f2764 ЛР4: классы предметной области «История посещений банка»
+
+### 2.5. Изменение файлов и фиксация
+
+rpp-labs$ git status --short
+ M README.md
+ M lab4/data.csv
+
+rpp-labs$ git diff
+diff --git a/README.md b/README.md
+index eff9c20..827b019 100644
+--- a/README.md
++++ b/README.md
+@@ -3,3 +3,10 @@
+ Предметная область: история посещений банка.
+ 
+ - `lab4/` — ЛР4, классы предметной области
++
++## Запуск
++
++```
++cd lab4
++python main.py
++```
+diff --git a/lab4/data.csv b/lab4/data.csv
+index e04f785..32e158d 100644
+--- a/lab4/data.csv
++++ b/lab4/data.csv
+@@ -11,3 +11,4 @@ id;fio;visit_datetime;visit_type
+ 10;Алексеева Татьяна Юрьевна;2026-11-12 13:35;Закрытие счёта
+ 11;Иванов Иван Иванович;2026-11-14 09:05;Денежный перевод
+ 12;Борисов Андрей Михайлович;2026-11-17 11:25;Консультация
++13;Григорьев Олег Петрович;2026-11-20 10:15;Открытие вклада
+
+rpp-labs$ git commit -am "Добавлена инструкция по запуску и новая запись в data.csv"
+[main 07a8047] Добавлена инструкция по запуску и новая запись в data.csv
+ 2 files changed, 8 insertions(+)
+
+rpp-labs$ git log --oneline
+07a8047 Добавлена инструкция по запуску и новая запись в data.csv
+c1f2764 ЛР4: классы предметной области «История посещений банка»
+
+### 2.6. Ветки, изменения в разных ветках, слияние
+
+rpp-labs$ git branch feature/statistics
+
+rpp-labs$ git checkout -b feature/export
+Switched to a new branch 'feature/export'
+
+rpp-labs$ git branch
+* feature/export
+  feature/statistics
+  main
+
+rpp-labs$ git add lab4/export.py
+
+rpp-labs$ git commit -m "Экспорт журнала посещений в текстовый отчёт"
+[feature/export d1d378b] Экспорт журнала посещений в текстовый отчёт
+ 1 file changed, 26 insertions(+)
+ create mode 100644 lab4/export.py
+
+rpp-labs$ git checkout feature/statistics
+Switched to branch 'feature/statistics'
+
+rpp-labs$ git diff --stat
+ lab4/main.py   | 5 +++++
+ lab4/models.py | 7 +++++++
+ 2 files changed, 12 insertions(+)
+
+rpp-labs$ git commit -am "Статистика посещений по типам обращений"
+[feature/statistics bb53087] Статистика посещений по типам обращений
+ 2 files changed, 12 insertions(+)
+
+rpp-labs$ git checkout main
+Switched to branch 'main'
+
+rpp-labs$ git merge feature/statistics
+Updating 07a8047..bb53087
+Fast-forward
+ lab4/main.py   | 5 +++++
+ lab4/models.py | 7 +++++++
+ 2 files changed, 12 insertions(+)
+
+rpp-labs$ git merge --no-ff feature/export -m "Слияние ветки feature/export в main"
+Merge made by the 'ort' strategy.
+ lab4/export.py | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 lab4/export.py
+
+rpp-labs$ git log --graph --oneline --all
+*   2d7b577 Слияние ветки feature/export в main
+|\  
+| * d1d378b Экспорт журнала посещений в текстовый отчёт
+* | bb53087 Статистика посещений по типам обращений
+|/  
+* 07a8047 Добавлена инструкция по запуску и новая запись в data.csv
+* c1f2764 ЛР4: классы предметной области «История посещений банка»
+
+rpp-labs$ git branch -v
+  feature/export     d1d378b Экспорт журнала посещений в текстовый отчёт
+  feature/statistics bb53087 Статистика посещений по типам обращений
+* main               2d7b577 Слияние ветки feature/export в main

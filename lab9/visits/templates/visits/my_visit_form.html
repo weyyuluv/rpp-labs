@@ -1,0 +1,11 @@
+{% extends "visits/base.html" %}
+{% block title %}Запись на приём{% endblock %}
+{% block content %}
+<h2>Запись на приём</h2>
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Записаться</button>
+  <a class="btn grey" href="{% url 'visits:my_visits' %}">Отмена</a>
+</form>
+{% endblock %}

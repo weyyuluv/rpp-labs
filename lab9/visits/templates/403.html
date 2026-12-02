@@ -1,0 +1,7 @@
+{% extends "visits/base.html" %}
+{% block title %}Доступ запрещён{% endblock %}
+{% block content %}
+<h2>Доступ запрещён</h2>
+<p>У вашей роли{% if user_role %} («{{ user_role }}»){% endif %} нет прав для этого действия.</p>
+<p><a class="btn" href="{% url 'visits:home' %}">На главную</a></p>
+{% endblock %}
