@@ -18,6 +18,7 @@ MENU = """
   7 - показать запись по индексу
   8 - добавить посещение
   9 - сохранить данные в файл
+  10 - статистика по типам обращений
   0 - выход"""
 
 
@@ -114,6 +115,10 @@ def main():
             elif choice == "9":
                 journal.save(DATA_FILE)
                 print(f"Сохранено в {DATA_FILE}")
+            elif choice == "10":
+                print("\nСтатистика по типам обращений:")
+                for visit_type, count in journal.count_by_type().items():
+                    print(f"  {visit_type:<20} {count}")
             elif choice == "0":
                 break
             else:

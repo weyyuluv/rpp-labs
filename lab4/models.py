@@ -300,3 +300,10 @@ class VisitJournal:
     def types(self):
         """Множество всех типов обращений."""
         return sorted({v.visit_type for v in self._visits})
+
+    def count_by_type(self):
+        """Статистика: количество посещений по каждому типу обращения."""
+        stats = {}
+        for visit in self:
+            stats[visit.visit_type] = stats.get(visit.visit_type, 0) + 1
+        return dict(sorted(stats.items(), key=lambda item: -item[1]))
